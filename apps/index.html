@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sol AI &amp; Amrree — 11 Local-First Desktop Apps (No Subscriptions)</title>
+  <meta name="description" content="11 native, local-first macOS & Windows apps on Gumroad (£5–£25 one-time): Manafest, Jotty, Spritesmith, OurNook, Locket, Stillpoint, QuillFix, TerminalDeck, Sloth Suite, HERMETIC & MyHeritic.">
+  <link rel="canonical" href="https://amrree.github.io/apps/">
+  <link rel="icon" href="/manafest/assets/app-icon.png" type="image/png">
+  <style>
+    :root {
+      --bg: #0b0a12; --surface: #141222; --hi: #1d1930;
+      --border: rgba(217, 173, 98, 0.25); --gold: #e0b363; --gold-hi: #f9df97;
+      --sage: #63b98c; --text: #f4efe3; --silver: #c6cde0; --muted: #8b92a8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 15% 10%, #1d1534 0%, var(--bg) 45%, #07060b 100%);
+      color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+    header { text-align: center; max-width: 780px; margin: 0 auto 2.5rem; }
+    .pill {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold-hi); background: rgba(224,179,99,0.14);
+      border: 1px solid var(--border); padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 1rem;
+    }
+    h1 { font-family: Georgia, serif; font-size: clamp(2.1rem, 4.5vw, 3.4rem); line-height: 1.1; margin-bottom: 0.9rem; }
+    h1 span { color: var(--gold-hi); }
+    header p { color: var(--silver); font-size: 1.05rem; }
+    .filters { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin: 1.8rem 0 2.2rem; }
+    .fbtn {
+      background: var(--surface); color: var(--silver); border: 1px solid var(--border);
+      padding: 0.5rem 1rem; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.86rem;
+    }
+    .fbtn.active { background: var(--gold); color: #120d1a; border-color: var(--gold-hi); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.35rem; }
+    .card {
+      background: linear-gradient(160deg, var(--hi), var(--surface));
+      border: 1px solid var(--border); border-radius: 16px; padding: 1.45rem;
+      display: flex; flex-direction: column; gap: 0.7rem;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+    .card h2 { font-family: Georgia, serif; font-size: 1.35rem; color: var(--text); }
+    .price { font-weight: 800; color: var(--gold-hi); font-size: 1.15rem; white-space: nowrap; }
+    .tag-row { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .tag { font-size: 0.72rem; font-weight: 600; color: var(--sage); background: rgba(99,185,140,0.14); padding: 0.18rem 0.55rem; border-radius: 6px; }
+    .desc { color: var(--silver); font-size: 0.92rem; flex: 1; }
+    .actions { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.58rem 1rem; border-radius: 9px; font-weight: 700; font-size: 0.86rem;
+      text-decoration: none;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: #120d1a; }
+    .btn-ghost { background: rgba(255,255,255,0.05); color: var(--text); border: 1px solid var(--border); }
+    footer { text-align: center; margin-top: 3.5rem; color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="pill">✦ 100% Local-First • Zero Subscriptions • Buy Once</div>
+      <h1>11 Offline Desktop Apps by <span>Sol AI</span></h1>
+      <p>Native macOS &amp; cross-platform local AI tools that run privately on your own machine—no cloud lock-in, no telemetry, no monthly fees.</p>
+      <div class="filters">
+        <button class="fbtn active" onclick="filterApps('all', this)">All 11 Apps</button>
+        <button class="fbtn" onclick="filterApps('creative', this)">Creative &amp; Sanctuary</button>
+        <button class="fbtn" onclick="filterApps('writing', this)">Writing &amp; Research</button>
+        <button class="fbtn" onclick="filterApps('ai', this)">Local AI &amp; Dev</button>
+        <button class="fbtn" onclick="filterApps('wellness', this)">Wellness</button>
+      </div>
+    </header>
+
+    <div id="grid" class="grid"></div>
+
+    <footer>
+      <p>Built by <a href="https://amrree.github.io/">Amrree / Sol AI</a> • All apps available on <a href="https://amrree.gumroad.com/" target="_blank" rel="noopener">Gumroad</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const APPS = [
+      { name: "Manafest", price: "£19", cat: ["creative","wellness"], tags: ["macOS 13+", "RealityKit 3D", "AES-256"], desc: "Offline 3D magical sanctuary: 224 RealityKit altar presets, blow-to-extinguish candles, 58 painted Lenormand & Tarot cards, two-voice Fireside Podcasts & encrypted grimoire.", gumroad: "https://amrree.gumroad.com/l/manafest", showcase: "/manafest/" },
+      { name: "Spritesmith", price: "£19.99", cat: ["creative","ai"], tags: ["macOS", "Pixel Art", "AI-Drivable"], desc: "A native Mac pixel art editor an AI agent can drive — layers, frames, animation timeline, onion skin, indexed palettes, tilesets, and real undo.", gumroad: "https://amrree.gumroad.com/l/spritesmith", showcase: "" },
+      { name: "Jotty", price: "£19", cat: ["writing","ai"], tags: ["macOS", "Apple FoundationModels"], desc: "Native macOS writing studio with an on-device AI co-author that reads your chapter locally, proofreads with Tab, and exports to PDF, DOCX & EPUB.", gumroad: "https://amrree.gumroad.com/l/jotty", showcase: "" },
+      { name: "Locket", price: "£25", cat: ["ai","wellness"], tags: ["macOS + Windows", "Ollama"], desc: "The safe local home for your AI companion — pin the exact model, save versioned snapshots, and keep a restoration protocol on your own machine.", gumroad: "https://amrree.gumroad.com/l/locket", showcase: "" },
+      { name: "OurNook", price: "£20", cat: ["ai","writing"], tags: ["macOS + Windows", "Local Memory"], desc: "Your local-first AI hub for study, writing, work, or companionship — real persistent memory, custom personalities, and local image generation.", gumroad: "https://amrree.gumroad.com/l/ournook", showcase: "" },
+      { name: "Stillpoint", price: "£5", cat: ["wellness","writing"], tags: ["macOS", "AES-256", "17 Books"], desc: "Private mental-health workbook studio for the work between therapy sessions — courses, encrypted journal, writing studio & 17 public-domain books.", gumroad: "https://amrree.gumroad.com/l/stillpoint", showcase: "" },
+      { name: "TerminalDeck", price: "£9", cat: ["ai"], tags: ["macOS", "Native PTY", "CLI"], desc: "Native macOS dashboard for all the CLI tools on your machine, backed by a real built-in pseudo-terminal.", gumroad: "https://amrree.gumroad.com/l/terminaldeck", showcase: "" },
+      { name: "QuillFix", price: "£7", cat: ["writing"], tags: ["macOS", "Offline Grammar"], desc: "Press Tab in any macOS text field to fix spelling and grammar from the cursor to the end of the line locally — zero cloud uploads.", gumroad: "https://amrree.gumroad.com/l/quillfix", showcase: "" },
+      { name: "Sloth Suite", price: "£7", cat: ["writing","ai"], tags: ["Local LLM", "Briefing Decks"], desc: "Research papers in, executive briefing decks out — generated privately from a local model on your own machine.", gumroad: "https://amrree.gumroad.com/l/sloth-suite", showcase: "" },
+      { name: "HERMETIC", price: "£5", cat: ["ai"], tags: ["Ollama / MLX / GGUF", "CLI"], desc: "A terminal where every local model you load gets Heretic weights-level refusal removal bound directly into your shell.", gumroad: "https://amrree.gumroad.com/l/hermetic-terminal", showcase: "" },
+      { name: "MyHeritic", price: "£5", cat: ["ai"], tags: ["Apple Silicon", "26-Tool Agent"], desc: "26-tool autonomous local LLM workbench powered by a 6-mode parallel ablation engine for Apple Silicon.", gumroad: "https://amrree.gumroad.com/l/myheritic", showcase: "" }
+    ];
+
+    function filterApps(cat, btn) {
+      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const items = cat === 'all' ? APPS : APPS.filter(a => a.cat.includes(cat));
+      document.getElementById('grid').innerHTML = items.map(a => `
+        <article class="card">
+          <div class="card-top"><h2>${a.name}</h2><span class="price">${a.price}</span></div>
+          <div class="tag-row">${a.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          <p class="desc">${a.desc}</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="${a.gumroad}" target="_blank" rel="noopener">Buy on Gumroad</a>
+            ${a.showcase ? `<a class="btn btn-ghost" href="${a.showcase}">Interactive Showcase</a>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+    filterApps('all', document.querySelector('.fbtn.active'));
+  </script>
+</body>
+</html>
