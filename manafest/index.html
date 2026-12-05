@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manafest — Offline 3D Altar, Grimoire, Lenormand, Tarot &amp; Crone AI for macOS</title>
+  <meta name="description" content="Manafest is a native macOS 3D magical sanctuary: 224 interactive RealityKit altar presets, encrypted AES-256 grimoire, 36 painted Lenormand & 78 Tarot cards, 28 Runes, two-voice Fireside Podcasts, and on-device Granny Vespera AI. £19 one-time.">
+  <link rel="canonical" href="https://amrree.github.io/manafest/">
+  <link rel="icon" href="/manafest/assets/app-icon.png" type="image/png">
+
+  <meta property="og:type" content="product">
+  <meta property="og:url" content="https://amrree.github.io/manafest/">
+  <meta property="og:title" content="Manafest — Offline 3D Magical Sanctuary for macOS">
+  <meta property="og:description" content="224 3D Altar presets, blow-to-extinguish candles, painted Lenormand & Tarot decks, two-voice Fireside Podcasts, encrypted Grimoire & offline AI mentor. £19 one-time.">
+  <meta property="og:image" content="https://amrree.github.io/manafest/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@TheSolAI">
+  <meta name="twitter:image" content="https://amrree.github.io/manafest/assets/og-cover.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0a14;
+      --bg-deep: #07060c;
+      --surface: #151224;
+      --surface-hi: #1d1832;
+      --border: rgba(217, 173, 98, 0.24);
+      --border-strong: rgba(217, 173, 98, 0.55);
+      --gold: #d9ad62;
+      --gold-bright: #f7d98c;
+      --amber: #f4a261;
+      --amethyst: #9f7aea;
+      --sage: #63b98c;
+      --parchment: #f4eee0;
+      --silver: #c8cfe2;
+      --muted: #8f96ad;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at 20% 10%, #1d1433 0%, var(--bg) 42%, var(--bg-deep) 100%);
+      color: var(--parchment);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Subtle starfield backdrop */
+    .stars {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 22%, rgba(247,217,140,.55), transparent),
+        radial-gradient(1px 1px at 38% 12%, rgba(255,255,255,.45), transparent),
+        radial-gradient(2px 2px at 66% 18%, rgba(247,217,140,.45), transparent),
+        radial-gradient(1.5px 1.5px at 84% 34%, rgba(159,122,234,.5), transparent),
+        radial-gradient(1px 1px at 25% 74%, rgba(247,217,140,.4), transparent),
+        radial-gradient(1.5px 1.5px at 78% 82%, rgba(255,255,255,.35), transparent);
+    }
+
+    /* Sticky Glass Nav */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(12, 10, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 0.85rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.7rem;
+      text-decoration: none; color: var(--parchment);
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .brand-title {
+      font-family: 'Cinzel', Georgia, serif; font-weight: 700;
+      font-size: 1.25rem; letter-spacing: 0.08em; color: var(--gold-bright);
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.35rem; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--silver); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: var(--gold-bright); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.78rem 1.45rem; border-radius: 10px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: none; font-size: 0.96rem;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #120d1a;
+      box-shadow: 0 8px 26px rgba(217, 173, 98, 0.32);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(217, 173, 98, 0.48); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.05); color: var(--parchment);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-ghost:hover { background: rgba(217, 173, 98, 0.14); border-color: var(--gold-bright); }
+    .btn-sm { padding: 0.5rem 1rem; font-size: 0.85rem; }
+
+    /* Layout Container */
+    .wrap { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 3.5rem; align-items: center;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold-bright); background: rgba(217,173,98,0.12);
+      border: 1px solid var(--border); padding: 0.38rem 0.85rem; border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+      line-height: 1.08; letter-spacing: 0.02em;
+      color: var(--parchment); margin-bottom: 1.15rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--gold-bright), var(--amber));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.12rem; color: var(--silver); max-width: 560px; margin-bottom: 1.8rem;
+    }
+    .hero-cta { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
+    .trust-row {
+      display: flex; flex-wrap: wrap; gap: 0.65rem;
+    }
+    .trust-pill {
+      font-size: 0.8rem; color: var(--silver);
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.35rem 0.75rem; border-radius: 999px;
+    }
+
+    /* Hero Visual Stage */
+    .hero-stage {
+      position: relative; min-height: 430px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-glow {
+      position: absolute; width: 390px; height: 390px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(217,173,98,0.32) 0%, rgba(159,122,234,0.16) 45%, transparent 72%);
+      filter: blur(18px);
+    }
+    .fan-card {
+      position: absolute; width: 148px; aspect-ratio: 0.62;
+      border-radius: 12px; overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+      transition: transform 0.35s ease;
+    }
+    .fan-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fan-1 { transform: translate(-150px, -18px) rotate(-18deg); z-index: 1; }
+    .fan-2 { transform: translate(-84px, -54px) rotate(-8deg); z-index: 2; }
+    .fan-3 { transform: translate(84px, -54px) rotate(8deg); z-index: 2; }
+    .fan-4 { transform: translate(150px, -18px) rotate(18deg); z-index: 1; }
+    .hero-stage:hover .fan-1 { transform: translate(-168px, -24px) rotate(-22deg); }
+    .hero-stage:hover .fan-4 { transform: translate(168px, -24px) rotate(22deg); }
+    .hero-icon {
+      position: relative; z-index: 5; width: 220px; height: 220px;
+      filter: drop-shadow(0 24px 44px rgba(0,0,0,0.75));
+      transform: translateY(48px);
+      animation: floatIcon 5s ease-in-out infinite;
+    }
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(48px); }
+      50% { transform: translateY(36px); }
+    }
+
+    /* Stats Strip */
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+      margin: 1rem 0 4.5rem;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem; text-align: center;
+    }
+    .stat-num {
+      font-family: 'Cinzel', serif; font-size: 1.9rem; font-weight: 700; color: var(--gold-bright);
+    }
+    .stat-lbl { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* Section Headings */
+    section { padding: 4rem 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 2.8rem; }
+    .sec-head h2 {
+      font-family: 'Cinzel', serif; font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      color: var(--parchment); margin-bottom: 0.7rem;
+    }
+    .sec-head p { color: var(--silver); font-size: 1.02rem; }
+
+    /* Interactive Card Flip Gallery */
+    .deck-tabs {
+      display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap;
+    }
+    .deck-tab {
+      background: var(--surface); color: var(--silver); border: 1px solid var(--border);
+      padding: 0.6rem 1.2rem; border-radius: 999px; font-weight: 600; cursor: pointer;
+      font-size: 0.9rem; transition: all 0.18s;
+    }
+    .deck-tab.active {
+      background: var(--gold); color: #120d1a; border-color: var(--gold-bright);
+    }
+    .card-gallery {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.2rem;
+    }
+    .flip-card {
+      perspective: 900px; cursor: pointer; aspect-ratio: 0.62;
+    }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: 12px; overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+    }
+    .flip-front { background: #120f1e; display: flex; flex-direction: column; }
+    .flip-front img { width: 100%; height: 80%; object-fit: cover; display: block; }
+    .flip-caption {
+      height: 20%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(180deg, #161124, #0d0a16);
+      border-top: 1px solid rgba(217,173,98,0.45);
+      padding: 0 6px; text-align: center;
+    }
+    .flip-caption strong {
+      font-family: 'Cinzel', serif; font-size: 0.78rem; color: var(--parchment); line-height: 1.15;
+    }
+    .flip-caption span { font-size: 0.65rem; color: var(--gold); letter-spacing: 0.08em; }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, #1e1635, #0e0b19);
+      padding: 0.9rem; display: flex; flex-direction: column; justify-content: center; text-align: center;
+      gap: 0.45rem;
+    }
+    .flip-back h4 { font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 0.92rem; }
+    .flip-back .kw { font-size: 0.7rem; color: var(--sage); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .flip-back p { font-size: 0.78rem; color: var(--silver); line-height: 1.45; }
+
+    /* 8-Room Feature Grid */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.35rem;
+    }
+    .feature-card {
+      background: linear-gradient(160deg, var(--surface-hi), var(--surface));
+      border: 1px solid var(--border); border-radius: 16px; padding: 1.55rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .feat-badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold-bright);
+      background: rgba(217,173,98,0.14); padding: 0.25rem 0.65rem; border-radius: 6px;
+      margin-bottom: 0.8rem;
+    }
+    .feature-card h3 {
+      font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--parchment); margin-bottom: 0.55rem;
+    }
+    .feature-card p { font-size: 0.93rem; color: var(--silver); margin-bottom: 0.85rem; }
+    .feature-card ul { list-style: none; display: grid; gap: 0.35rem; }
+    .feature-card li { font-size: 0.84rem; color: var(--muted); padding-left: 1.1rem; position: relative; }
+    .feature-card li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); font-size: 0.72rem; top: 1px; }
+
+    /* Local-First Comparison Box */
+    .compare-box {
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 18px; padding: 2.2rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
+    }
+    .compare-list { list-style: none; display: grid; gap: 0.8rem; }
+    .compare-list li {
+      display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.95rem; color: var(--silver);
+    }
+    .check { color: var(--sage); font-weight: 800; font-size: 1.05rem; }
+
+    /* Pricing / Gumroad Checkout Card */
+    .buy-card {
+      max-width: 780px; margin: 0 auto;
+      background: linear-gradient(155deg, #1f1738, #120e21);
+      border: 2px solid var(--gold);
+      border-radius: 20px; padding: 2.6rem;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 80px rgba(217,173,98,0.12);
+    }
+    .price-big {
+      font-family: 'Cinzel', serif; font-size: 3.6rem; font-weight: 800; color: var(--gold-bright);
+      line-height: 1; margin: 0.6rem 0;
+    }
+    .price-note { color: var(--sage); font-weight: 600; font-size: 0.92rem; margin-bottom: 1.4rem; }
+    .included-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem 1.4rem;
+      text-align: left; max-width: 580px; margin: 1.5rem auto 2rem;
+      font-size: 0.9rem; color: var(--silver);
+    }
+
+    /* FAQ */
+    .faq-grid { display: grid; gap: 0.9rem; max-width: 820px; margin: 0 auto; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem 1.35rem;
+    }
+    summary {
+      cursor: pointer; font-weight: 700; color: var(--parchment); font-size: 1rem;
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::after { content: "+"; color: var(--gold); font-size: 1.25rem; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 0.75rem; color: var(--silver); font-size: 0.93rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 2.5rem 0; margin-top: 3rem;
+      text-align: center; color: var(--muted); font-size: 0.88rem;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 2.5rem; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-cta, .trust-row { justify-content: center; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .compare-box { grid-template-columns: 1fr; }
+      .included-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/manafest/">
+        <img src="/manafest/assets/app-icon.png" alt="Manafest App Icon">
+        <span class="brand-title">MANAFEST</span>
+      </a>
+      <div class="nav-links">
+        <a href="#cards">Card Art</a>
+        <a href="#sanctuary">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://amrree.gumroad.com/l/manafest">Gumroad Store</a>
+        <a class="btn btn-gold btn-sm" href="https://amrree.gumroad.com/l/manafest" target="_blank" rel="noopener">Buy on Gumroad — £19</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="kicker">✦ Native macOS 13+ • 100% Offline • Sol AI</div>
+        <h1>Your Offline <span>3D Magical Sanctuary</span> for macOS.</h1>
+        <p class="hero-sub">
+          An interactive RealityKit 3D altar with 224 presets, AES-256 encrypted grimoire, bespoke painted Lenormand &amp; Tarot decks, two-voice Fireside Podcasts, and an on-device Crone AI mentor who reads your PDF &amp; EPUB library.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="https://amrree.gumroad.com/l/manafest" target="_blank" rel="noopener">Get Manafest on Gumroad — £19</a>
+          <a class="btn btn-ghost" href="#cards">Flip Live Deck Art ↓</a>
+        </div>
+        <div class="trust-row">
+          <span class="trust-pill">🔒 AES-256 Keychain Vault</span>
+          <span class="trust-pill">🕯️ Blow on Mic to Extinguish</span>
+          <span class="trust-pill">🎙️ Two-Voice Podcasts</span>
+          <span class="trust-pill">💳 One-Time Payment</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="Manafest icon and painted Lenormand & Tarot cards">
+        <div class="hero-glow"></div>
+        <div class="fan-card fan-1"><img src="/manafest/assets/lenormand-33.jpg" alt="The Key — Lenormand"></div>
+        <div class="fan-card fan-2"><img src="/manafest/assets/lenormand-31.jpg" alt="The Sun — Lenormand"></div>
+        <div class="fan-card fan-3"><img src="/manafest/assets/tarot-major-2.jpg" alt="The High Priestess — Tarot"></div>
+        <div class="fan-card fan-4"><img src="/manafest/assets/tarot-major-17.jpg" alt="The Star — Tarot"></div>
+        <img class="hero-icon" src="/manafest/assets/app-icon.png" alt="Manafest macOS Application Icon">
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat"><div class="stat-num">224</div><div class="stat-lbl">3D Altar Presets</div></div>
+      <div class="stat"><div class="stat-num">142</div><div class="stat-lbl">Tarot, Lenormand &amp; Runes</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-lbl">Live Guided Walkthroughs</div></div>
+      <div class="stat"><div class="stat-num">0</div><div class="stat-lbl">Cloud Trackers or Subscriptions</div></div>
+    </div>
+
+    <!-- INTERACTIVE CARD ART SHOWCASE -->
+    <section id="cards">
+      <div class="sec-head">
+        <h2>Bespoke Painted Lenormand &amp; Tarot Art</h2>
+        <p>Every Lenormand card (1–36) and Major Arcana Tarot card (0–XXI) features rich Victorian Art Nouveau paintings bundled right inside the app—and appears on both your Readings Table and 3D Altar. <strong>Click any card below to flip it.</strong></p>
+      </div>
+
+      <div class="deck-tabs">
+        <button class="deck-tab active" onclick="showDeck('lenormand', this)">Lenormand (36 Cards)</button>
+        <button class="deck-tab" onclick="showDeck('tarot', this)">Major Arcana Tarot (22 Cards)</button>
+      </div>
+
+      <div id="card-grid" class="card-gallery"></div>
+    </section>
+
+    <!-- 8-ROOM SANCTUARY FEATURES -->
+    <section id="sanctuary">
+      <div class="sec-head">
+        <h2>Eight Connected Rooms. One Private Sanctuary.</h2>
+        <p>Built natively in Swift, SwiftUI, RealityKit, Metal, Core Data, CryptoKit, and Apple Intelligence—designed for both complete beginners and seasoned practitioners.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <span class="feat-badge">⌘2 • RealityKit + Metal</span>
+          <h3>3D Interactive Altar &amp; 224 Presets</h3>
+          <p>A tactile 3D sacred table with real-time candlelight shadows, melted wax drips, wood grain, and velvet altar cloths.</p>
+          <ul>
+            <li>Swipe up on your trackpad to ignite flickering 60fps candle flames</li>
+            <li>Blow toward your Mac's mic to extinguish flames with rising smoke</li>
+            <li>Burn bay leaves &amp; petition papers to ash in the 3D cauldron</li>
+            <li>Anoint/carve candles, smudge space, cast salt circles &amp; charge crystals</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feat-badge">⌘5 • On-Device AI &amp; Audio</span>
+          <h3>Granny Vespera AI &amp; Fireside Podcasts</h3>
+          <p>Your wise crone mentor runs locally via Apple Intelligence + NaturalLanguage—never sending your questions to external servers.</p>
+          <ul>
+            <li>NotebookLM-style two-woman Fireside Podcasts (Moira &amp; Samantha)</li>
+            <li>Rhythmic 3× spoken Spell Chants with persistent bottom audio bar</li>
+            <li>Omnipresent Tab-Aware AI Companion drawer (⌘⇧A) on every screen</li>
+            <li>Persistent AI Mind learns concepts across every book you import</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feat-badge">⌘4 • 3 Complete Systems</span>
+          <h3>Lenormand, Tarot &amp; Elder Futhark Runes</h3>
+          <p>Draw from a complete 36-card Lenormand oracle, 78-card Tarot deck, or 28 Elder Futhark &amp; Anglo-Saxon Runes.</p>
+          <ul>
+            <li>1-Card Daily Pull, 3-Card Line, 5-Card &amp; Celtic Cross spreads</li>
+            <li>Built-in pair-combination meanings &amp; gentle reversal guidance</li>
+            <li>One-click Granny Vespera spread synthesis &amp; 3D Altar card placement</li>
+            <li>Archive every reading straight into your Practice Journal</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feat-badge">⌘1 • AES-256-GCM Vault</span>
+          <h3>Digital Grimoire &amp; 5-Stage Spell Studio</h3>
+          <p>Draft spells with a guided 5-step wizard, RTF rich-text editor, image attachments, and live astronomical timing.</p>
+          <ul>
+            <li>Live Moon Phase, exact illumination %, Chaldean planetary hours &amp; Sabbat countdown</li>
+            <li>Automatic Apothecary ingredient matching shows what you already own</li>
+            <li>AES-256-GCM encryption with keys stored securely in macOS Keychain</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feat-badge">⌘6 • Semantic RAG + OCR</span>
+          <h3>PDF &amp; EPUB Reference Library</h3>
+          <p>Import your own witchcraft, tarot, and herbal books. Manafest indexes them locally with on-device embeddings and Apple Vision OCR.</p>
+          <ul>
+            <li>Double-click any book to open the 3-pane Book Reader with TOC &amp; highlights</li>
+            <li>Search by meaning across your entire library with exact page citations</li>
+            <li>Reads scanned image-only PDFs automatically using Vision OCR</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feat-badge">⌘3 &amp; ⌘7 • Hands-On Craft</span>
+          <h3>3D Crafting Workshop &amp; Sigil Studio</h3>
+          <p>Roll candles, blend oils, mix loose incense, craft mojo bags, and generate Witch's Wheel sigils &amp; 7-Chakra crystal grids.</p>
+          <ul>
+            <li>9 animated 3D workshop recipes saved straight to Apothecary or Altar</li>
+            <li>Automatic letter-elimination Witch's Wheel sigil &amp; bindrune studio</li>
+            <li>Circle Casting with Words of Power + Spirits &amp; Allies directory</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feat-badge">⌘8, ⌘9 &amp; ⌘0 • Daily Practice</span>
+          <h3>Meditation Timer, Apothecary &amp; Journal</h3>
+          <p>Build a calm, grounded rhythm with visual focus anchors, an apothecary shelf, and an encrypted Practice Journey.</p>
+          <ul>
+            <li>4 visual meditation anchors (Candle Flame, Breathing Circle, Incense, Altar)</li>
+            <li>Procedural offline soundscape mixer + resonant Temple Bell chimes</li>
+            <li>Practice stats, lunar insights, personal notes &amp; Markdown export</li>
+          </ul>
+        </article>
+
+        <article class="feature-card">
+          <span class="feat-badge">⌘/ • Built for Beginners</span>
+          <h3>Beginner Academy &amp; Live Walkthroughs</h3>
+          <p>Brand new to witchcraft, tarot, or Lenormand? Manafest teaches gently as you explore—no prior knowledge needed.</p>
+          <ul>
+            <li>6 live Interactive Walkthroughs that guide you room-by-room</li>
+            <li>45-term Craft &amp; App Glossary + 19+ searchable beginner guides</li>
+            <li>Toggleable rollover tooltips on sidebar tabs, toolbar &amp; altar controls</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PRIVACY & LOCAL-FIRST -->
+    <section id="privacy">
+      <div class="compare-box">
+        <div>
+          <div class="kicker">✦ Zero Cloud. Zero Subscriptions.</div>
+          <h2 style="font-family:'Cinzel',serif;font-size:2rem;margin-bottom:0.8rem;">Your spiritual practice belongs on your Mac—nowhere else.</h2>
+          <p style="color:var(--silver);">Most spiritual and tarot apps charge £8–£15 every month while storing your private journals on remote servers. Manafest is a native macOS app you buy once and own forever.</p>
+        </div>
+        <ul class="compare-list">
+          <li><span class="check">✓</span><span><strong>100% Offline:</strong> Works on a plane, in a cabin, or with Wi-Fi completely turned off.</span></li>
+          <li><span class="check">✓</span><span><strong>AES-256-GCM Encrypted:</strong> Grimoire entries and journal reflections are encrypted locally with macOS Keychain keys.</span></li>
+          <li><span class="check">✓</span><span><strong>No API Keys Needed:</strong> Apple Intelligence, Vision OCR, semantic book search, and two-voice speech run natively on your Mac.</span></li>
+          <li><span class="check">✓</span><span><strong>Native Swift &amp; RealityKit:</strong> Crisp 60fps Metal rendering—not a sluggish wrapped web browser.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GUMROAD CHECKOUT -->
+    <section id="buy">
+      <div class="buy-card">
+        <div class="kicker">✦ Instant Digital Download via Gumroad</div>
+        <h2 style="font-family:'Cinzel',serif;font-size:2.2rem;">Bring Manafest Home</h2>
+        <div class="price-big">£19</div>
+        <div class="price-note">One-time purchase • No subscription • macOS 13.0+</div>
+        <div class="included-grid">
+          <div>✦ <strong>Manafest-1.0.0.dmg</strong> drag-to-Applications installer</div>
+          <div>✦ <strong>Manafest-1.0.0.zip</strong> portable app archive</div>
+          <div>✦ 224 3D Altar Presets + 58 painted Lenormand &amp; Tarot cards</div>
+          <div>✦ Full Beginner Academy, 6 Walkthroughs &amp; 45-term Glossary</div>
+          <div>✦ On-device Granny Vespera AI + Two-Voice Fireside Podcasts</div>
+          <div>✦ Free updates for all Manafest 1.x releases</div>
+        </div>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-gold" href="https://amrree.gumroad.com/l/manafest" target="_blank" rel="noopener">Buy Manafest on Gumroad — £19</a>
+          <a class="btn btn-ghost" href="https://amrree.gumroad.com/l/manafest">Back to Amrree Home</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-grid">
+        <details open>
+          <summary>Do I need real candles, herbs, or physical Tarot decks to use Manafest?</summary>
+          <p>Not at all. Manafest gives you a complete 3D Interactive Altar, virtual burning cauldron, 3D Crafting Workshop, and full Lenormand, Tarot, and Rune decks so you can practice safely anywhere with zero physical supplies.</p>
+        </details>
+        <details>
+          <summary>What Mac do I need to run Manafest?</summary>
+          <p>Any Mac running macOS 13.0 (Ventura) or newer. On Apple Silicon Macs with Apple Intelligence enabled, Granny Vespera uses on-device Foundation Models; on other Macs, she seamlessly uses built-in local NaturalLanguage + your semantic book search.</p>
+        </details>
+        <details>
+          <summary>How does blowing out candles with my microphone work?</summary>
+          <p>Enable Mic Breath on the 3D Altar and blow gently toward your Mac's microphone. Manafest analyzes real-time airflow volume locally (never recording or saving audio) and extinguishes your lit candles with rising smoke wisps.</p>
+        </details>
+        <details>
+          <summary>Can I import my own PDF and EPUB books?</summary>
+          <p>Yes! Drag or import any PDF or EPUB into the Reference Library. Manafest extracts text (using Apple Vision OCR for scanned PDFs), indexes semantic chunks locally, and lets you read, highlight, and ask Granny Vespera cited questions about your books.</p>
+        </details>
+        <details>
+          <summary>Is this a subscription or a one-time purchase?</summary>
+          <p>One-time purchase of £19 on Gumroad. No recurring charges, no account login, and no cloud lock-in.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Manafest</strong> — crafted by <a href="/">Sol AI</a> • <a href="https://amrree.github.io/">Gumroad Store</a> • <a href="https://amrree.gumroad.com/l/manafest" target="_blank" rel="noopener">Gumroad</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const DECKS = {
+      lenormand: [
+        { img: 'lenormand-1.jpg', num: '1 • 9♥', name: 'The Rider', kw: 'News • Arrival • Swift Motion', text: 'A fast message, visitor, or fresh opportunity rides straight toward your door.' },
+        { img: 'lenormand-3.jpg', num: '3 • 10♠', name: 'The Ship', kw: 'Voyage • Expansion', text: 'Travel, commerce, or venturing beyond familiar harbors brings steady growth.' },
+        { img: 'lenormand-16.jpg', num: '16 • 6♥', name: 'The Stars', kw: 'Clarity • Guidance • Wishes', text: 'Clear navigation, inspiration, and alignment with your guiding dream.' },
+        { img: 'lenormand-24.jpg', num: '24 • J♥', name: 'The Heart', kw: 'Love • Passion • Warmth', text: 'Deep affection, devotion, generosity, and whatever truly stirs your spirit.' },
+        { img: 'lenormand-31.jpg', num: '31 • A♦', name: 'The Sun', kw: 'Success • Warmth • Victory', text: 'Bright triumph, vitality, and unmistakable clarity shining over the spread.' },
+        { img: 'lenormand-32.jpg', num: '32 • 8♥', name: 'The Moon', kw: 'Intuition • Recognition', text: 'Deep creative allure, reputation, vivid dreams, and emotional resonance.' },
+        { img: 'lenormand-33.jpg', num: '33 • 8♦', name: 'The Key', kw: 'Solution • Breakthrough', text: 'The decisive answer is in your palm; a locked door swings smoothly open.' },
+        { img: 'lenormand-34.jpg', num: '34 • K♦', name: 'The Fish', kw: 'Abundance • Flow', text: 'Free-flowing prosperity, independent enterprise, and plentiful resources.' }
+      ],
+      tarot: [
+        { img: 'tarot-major-0.jpg', num: '0 • AIR', name: 'The Fool', kw: 'New Beginnings • Leap of Faith', text: 'Step lightly toward fresh horizons with open curiosity and trust.' },
+        { img: 'tarot-major-1.jpg', num: 'I • MERCURY', name: 'The Magician', kw: 'Manifestation • Skill', text: 'Every tool is already on your altar—channel focused will into form.' },
+        { img: 'tarot-major-2.jpg', num: 'II • MOON', name: 'The High Priestess', kw: 'Intuition • Mystery', text: 'Pause between the pillars and listen to the quiet knowing beneath surface noise.' },
+        { img: 'tarot-major-3.jpg', num: 'III • VENUS', name: 'The Empress', kw: 'Abundance • Creativity', text: 'Fertile growth, beauty, and nurturing warmth blossom around your work.' },
+        { img: 'tarot-major-17.jpg', num: 'XVII • AQUARIUS', name: 'The Star', kw: 'Hope • Renewal • Serenity', text: 'Gentle healing and luminous inspiration return after the storm.' },
+        { img: 'tarot-major-18.jpg', num: 'XVIII • PISCES', name: 'The Moon', kw: 'Dreams • Subconscious', text: 'Walk patiently through twilight illusions; your intuition sees past shadows.' },
+        { img: 'tarot-major-19.jpg', num: 'XIX • SUN', name: 'The Sun', kw: 'Joy • Radiance • Truth', text: 'Unmistakable warmth, clarity, and wholehearted celebration.' },
+        { img: 'tarot-major-21.jpg', num: 'XXI • SATURN', name: 'The World', kw: 'Completion • Wholeness', text: 'A sacred cycle completes in harmony, opening the threshold to your next chapter.' }
+      ]
+    };
+
+    function showDeck(kind, btn) {
+      document.querySelectorAll('.deck-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const grid = document.getElementById('card-grid');
+      grid.innerHTML = DECKS[kind].map(c => `
+        <div class="flip-card" onclick="this.classList.toggle('flipped')" title="Click to flip ${c.name}">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <img src="/manafest/assets/${c.img}" alt="${c.name}" loading="lazy">
+              <div class="flip-caption">
+                <strong>${c.name}</strong>
+                <span>${c.num}</span>
+              </div>
+            </div>
+            <div class="flip-face flip-back">
+              <h4>${c.name}</h4>
+              <div class="kw">${c.kw}</div>
+              <p>${c.text}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    showDeck('lenormand', document.querySelector('.deck-tab.active'));
+  </script>
+</body>
+</html>
